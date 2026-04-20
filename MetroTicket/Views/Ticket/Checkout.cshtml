@@ -1,0 +1,35 @@
+﻿@model MetroTicket.Models.TicketOrder
+@{
+    ViewData["Title"] = "Thanh toán";
+}
+
+<div class="text-center mt-5">
+    <h2>XÁC NHẬN ĐƠN HÀNG</h2>
+    <div class="card mt-4 mx-auto" style="max-width: 400px;">
+        <div class="card-body text-start">
+            <p><b>Mã GD:</b> @Model.OrderID</p>
+            <p><b>Hành trình:</b> Bến Thành ➔ @Model.DestinationName</p>
+            <p><b>Số lượng:</b> @Model.Quantity vé</p>
+            <h3 class="text-danger border-top pt-2">TỔNG TIỀN: @Model.TotalAmount.ToString("N0") VNĐ</h3>
+
+            <form asp-controller="Ticket" asp-action="GenerateQR" method="post" class="mt-4">
+                <input type="hidden" name="orderId" value="@Model.OrderID" />
+                <button type="submit" class="btn btn-success btn-lg w-100">THANH TOÁN QUA VÍ ĐIỆN TỬ (QR)</button>
+            </form>
+            <form asp-controller="Ticket" asp-action="CreditCard" method="post" class="mt-4">
+                <input type="hidden" name="orderId" value="@Model.OrderID" />
+                <button type="submit" class="btn btn-primary btn-lg w-100 mb-2">
+                    💳 THANH TOÁN QUA THẺ (CREDIT CARD)
+                </button>
+            </form>
+            <div class="mt-4 pt-3 border-top">
+                <a asp-controller="Ticket"  asp-action="Index" class="btn btn-outline-secondary btn-lg w-100 fw-bold mb-2">
+                    🔙 QUAY LẠI CHỌN GA KHÁC
+                </a>
+                <a asp-controller="Ticket" asp-action="Welcome" class="btn btn-outline-danger btn-lg w-100 fw-bold">
+                    ✖ HỦY GIAO DỊCH
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

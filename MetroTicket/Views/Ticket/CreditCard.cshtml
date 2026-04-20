@@ -1,0 +1,84 @@
+﻿@model MetroTicket.Models.CreditCardViewModel
+@{
+    ViewData["Title"] = "Thanh toán Ngân hàng";
+}
+
+<div class="container mt-5 d-flex justify-content-center">
+    <div class="card shadow-lg" style="max-width: 500px; width: 100%; border-radius: 15px;">
+        <div class="card-header bg-primary text-white text-center" style="border-radius: 15px 15px 0 0;">
+            <h3 class="mb-0">THANH TOÁN THẺ NỘI ĐỊA (ATM)</h3>
+        </div>
+        <div class="card-body p-4">
+
+            <div class="text-center mb-4">
+                <h4 class="text-danger fw-bold">SỐ TIỀN: @Model.TotalAmount.ToString("N0") VNĐ</h4>
+                <p class="text-muted">Mã GD: @Model.OrderID</p>
+            </div>
+
+            <div class="alert alert-info" style="font-size: 0.9rem;">
+                <b>Hướng dẫn Demo (Mock Test):</b><br />
+                ✅ Nhập Số thẻ bắt đầu bằng <b>9999</b> -> Test luồng <b>Thành công</b>.<br />
+                ❌ Nhập số khác bất kỳ -> Test luồng <b>Thất bại</b>.
+            </div>
+
+            <form asp-controller="Ticket" asp-action="ProcessCreditCard" method="post" id="paymentForm">
+                <input type="hidden" asp-for="OrderID" />
+                <input type="hidden" asp-for="TotalAmount" />
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Ngân hàng (Bank)</label>
+                    <select asp-for="SelectBank" class="form-select form-select-lg" required>
+                        <option value="">-- Chọn ngân hàng --</option>
+                        <option value="Vietcombank">Vietcombank</option>
+                        <option value="VietinBank">VietinBank</option>
+                        <option value="BIDV">BIDV</option>
+                        <option value="Agribank">Agribank</option>
+                        <option value="Techcombank">Techcombank</option>
+                        <option value="MBBank">MB Bank</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Số thẻ / Số tài khoản</label>
+                    <input asp-for="AccountNumber" class="form-control form-control-lg" placeholder="Nhập số in trên thẻ..." required maxlength="20" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Họ và tên chủ thẻ (Không dấu)</label>
+                    <input asp-for="FullName" class="form-control form-control-lg" placeholder="NGUYEN VAN A" style="text-transform: uppercase;" required />
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold">Số Căn cước công dân (CCCD)</label>
+                    <input  asp-for="CitizenID" type="text" class="form-control form-control-lg" placeholder="Nhập 12 số CCCD..." required maxlength="12" pattern="\d{12}" title="CCCD phải gồm đúng 12 chữ số" />
+                </div>
+                <button type="submit" id="btnSubmit" class="btn btn-primary btn-lg w-100 py-3 fw-bold">
+                    <span id="btnText">XÁC NHẬN THANH TOÁN</span>
+                    <span id="btnLoader" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                    <span id="btnLoaderText" class="d-none ms-2">Đang kết nối ngân hàng...</span>
+                </button>
+                <div class="row">
+                    <div class="col-6">
+                        <a asp-controller="Ticket"  asp-action="ReturnToCheckout" asp-route-orderId="@Model.OrderID" class="btn btn-outline-secondary btn-lg w-100 fw-bold">
+                            🔙 QUAY LẠI
+                        </a>
+                    </div>
+                    <div class="col-6">
+                        <a asp-controller="Ticket"  asp-action="Welcome" class="btn btn-outline-danger btn-lg w-100 fw-bold">
+                            ✖ HỦY BỎ
+                        </a>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+<script>
+    document.getElementById('paymentForm').addEventListener('submit', function () {
+        document.getElementById('btnText').classList.add('d-none');
+        document.getElementById('btnLoader').classList.remove('d-none');
+        document.getElementById('btnLoaderText').classList.remove('d-none');
+        document.getElementById('btnSubmit').setAttribute('disabled', 'disabled');
+    });
+</script>

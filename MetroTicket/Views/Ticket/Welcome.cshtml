@@ -1,0 +1,47 @@
+﻿@{
+    Layout = null; 
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome to Ben Thanh Metro</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+        }
+        .bg-welcome {
+            background-image: linear-gradient(rgba(0, 30, 80, 0.6), rgba(0, 30, 80, 0.8)), url('/Picture/MetroPicture.jpg');
+            height: 100%;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #ffffff;
+            text-align: center;
+            cursor: pointer; 
+        }
+        .pulse-text {
+            animation: pulse-animation 2s infinite;
+        }
+    </style>
+</head>
+<body onclick="location.href='@Url.Action("Index", "Ticket")'">
+    <div class="bg-welcome">
+        <h1 class="display-1 fw-bold text-uppercase mb-3">BẾN THÀNH METRO</h1>
+        <h3 class="fw-light mb-5">Hệ thống Máy bán vé tự động / Ticket Vending Machine</h3>
+        <div class="mt-5">
+            <h1 style="font-size: 5rem;">👆</h1>
+            <h2 class="pulse-text mt-3 fw-bold">CHẠM VÀO MÀN HÌNH ĐỂ BẮT ĐẦU</h2>
+            <h4 class="pulse-text fw-light">(Tap anywhere to start)</h4>
+        </div>
+    </div>
+</body>
+</html>
